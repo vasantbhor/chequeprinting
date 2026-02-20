@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheque Printing - Project 10</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a more premium feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Courier+Prime&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="no-print">
+        <h1>Cheque Printing built by Bhor</h1>
+    </header>
+
+    <main>
+        <section class="control-panel no-print">
+            <div class="form-group" style="margin-bottom: 1.5rem; padding: 0 5px;">
+                <label for="bankSelect">🏦 Select Bank Template</label>
+                <select id="bankSelect" style="border: 2.5px solid #007bff; font-weight: 600;">
+                    <option value="Default Template">Default Template</option>
+                    <option value="PDCC Bank">PDCC Bank</option>
+                    <option value="Lala Bank">Lala Bank</option>
+                    <option value="Sharad Bank">Sharad Bank</option>
+                    <option value="Rajgurunagar Bank">Rajgurunagar Bank</option>
+                    <option value="Maharashtra Bank">Maharashtra Bank</option>
+                    <option value="IDBI Bank">IDBI Bank</option>
+                    <option value="HDFC Bank">HDFC Bank</option>
+                    <option value="State Bank of India">State Bank of India</option>
+                    <option value="Baroda Bank">Baroda Bank</option>
+                    <option value="RBL Bank">RBL Bank</option>
+                    <option value="IDFC First Bank">IDFC First Bank</option>
+                    <option value="ICICI Bank">ICICI Bank</option>
+                    <option value="Yes Bank (Saving)">Yes Bank (Saving)</option>
+                    <option value="Yes Bank (Current)">Yes Bank (Current)</option>
+                </select>
+            </div>
+
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="basicSettings">📝 Entry</button>
+                <button class="tab-btn" data-tab="designSettings">🎨 Layout</button>
+                <button class="tab-btn" data-tab="backupTab">💾 Backup</button>
+            </div>
+
+            <!-- Basic Entry Tab -->
+            <div id="basicSettings" class="tab-content active">
+                <!-- ... existing fields ... -->
+                <div class="form-group">
+                    <label for="dateInput">Date (DD/MM/YYYY)</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="dateInput" placeholder="DD/MM/YYYY">
+                        <button id="calendarBtn" title="Open Calendar">📅</button>
+                        <input type="date" id="hiddenDatePicker">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="chequeNoInput">Cheque Number</label>
+                    <input type="text" id="chequeNoInput" placeholder="Enter cheque number">
+                </div>
+                <div class="form-group">
+                    <label for="payeeInput">Payee Name</label>
+                    <input type="text" id="payeeInput" placeholder="Enter recipient name">
+                </div>
+                <div class="form-group">
+                    <label for="amountInput">Amount (Number)</label>
+                    <input type="number" id="amountInput" placeholder="Enter amount (e.g., 5000)">
+                </div>
+                <div class="form-group">
+                    <label>Amount in Words (Auto-generated)</label>
+                    <div id="amountWordsPreview" class="readonly-field">Zero Only</div>
+                </div>
+
+                <button onclick="window.print()" class="print-btn">🖨️ Print Cheque</button>
+
+                <div class="action-buttons-row">
+                    <button onclick="saveEntry()" class="save-btn">💾 Save Entry</button>
+                    <button onclick="resetForm()" class="reset-btn">🧹 Reset</button>
+                </div>
+            </div>
+
+            <!-- Design Settings Tab (Moved to Last) -->
+            <div id="designSettings" class="tab-content">
+                <label class="toggle-switch" for="designModeToggle">
+                    <input type="checkbox" id="designModeToggle">
+                    <span class="slider"></span>
+                    <span class="label-text">Enable Design Mode</span>
+                </label>
+
+                <div id="sizeControls">
+                    <div class="form-group">
+                        <label>Cheque Size (Inches)</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="chequeWidthInput" step="0.1" value="8.3" title="Width">
+                            <input type="number" id="chequeHeightInput" step="0.1" value="3.75" title="Height">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateSpacingInput">Date Digit Spacing (px): <span id="dateSpacingValue"
+                            style="font-weight: bold; color: white;">8.5</span></label>
+                    <input type="range" id="dateSpacingInput" min="0" max="50" step="0.5" value="8.5">
+                </div>
+
+                <!-- Digital Measurements Unified Grid Display -->
+                <div id="coordinateBox"
+                    style="margin-top: 1.5rem; background: #222; border-radius: 8px; overflow: hidden; display: none; border: 1px solid #444; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                    <div
+                        style="background: #1a1a1a; padding: 10px; border-bottom: 1px solid #333; font-size: 0.8rem; font-weight: bold; color: #00d4ff; display: flex; align-items: center; gap: 8px;">
+                        🎯 All Measurements (px)
+                    </div>
+                    <table
+                        style="width: 100%; border-collapse: collapse; font-family: 'Courier Prime', monospace; font-size: 0.75rem; color: #eee; text-align: left;">
+                        <thead style="background: #2a2a2a; color: #888; text-transform: uppercase;">
+                            <tr>
+                                <th style="padding: 8px 10px; border-bottom: 1px solid #333;">Field</th>
+                                <th style="padding: 8px 10px; border-bottom: 1px solid #333;">Top</th>
+                                <th style="padding: 8px 10px; border-bottom: 1px solid #333;">Left</th>
+                            </tr>
+                        </thead>
+                        <tbody id="measurementGridBody">
+                            <tr id="row-dateOutput" class="coord-row" data-fld="dateOutput">
+                                <td style="padding: 8px 10px; border-bottom: 1px solid #333; color: #ffde00;">DATE</td>
+                                <td class="val-top" style="padding: 8px 10px; border-bottom: 1px solid #333;">0px</td>
+                                <td class="val-left" style="padding: 8px 10px; border-bottom: 1px solid #333;">0px</td>
+                            </tr>
+                            <tr id="row-payeeOutput" class="coord-row" data-fld="payeeOutput">
+                                <td style="padding: 8px 10px; border-bottom: 1px solid #333; color: #ffde00;">PAYEE</td>
+                                <td class="val-top" style="padding: 8px 10px; border-bottom: 1px solid #333;">0px</td>
+                                <td class="val-left" style="padding: 8px 10px; border-bottom: 1px solid #333;">0px</td>
+                            </tr>
+                            <tr id="row-amountWordsOutput" class="coord-row" data-fld="amountWordsOutput">
+                                <td style="padding: 8px 10px; border-bottom: 1px solid #333; color: #ffde00;">WORDS</td>
+                                <td class="val-top" style="padding: 8px 10px; border-bottom: 1px solid #333;">0px</td>
+                                <td class="val-left" style="padding: 8px 10px; border-bottom: 1px solid #333;">0px</td>
+                            </tr>
+                            <tr id="row-amountNumberOutput" class="coord-row" data-fld="amountNumberOutput">
+                                <td style="padding: 8px 10px; border-bottom: 1px solid #303030; color: #ffde00;">FIGURE
+                                </td>
+                                <td class="val-top" style="padding: 8px 10px; border-bottom: 1px solid #303030;">0px
+                                </td>
+                                <td class="val-left" style="padding: 8px 10px; border-bottom: solid #303030;">0px</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-group"
+                    style="margin-top: 1.5rem; padding: 1rem; border: 1px dashed #007bff; border-radius: 8px; background: #f0f7ff;">
+                    <label style="font-weight: bold; color: #0056b3; margin-bottom: 0.5rem; display: block;">📥 Sync
+                        Layout between Banks</label>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <select id="cloneBankSelect" style="width: 100%; border-color: #007bff;">
+                            <option value="">-- Select Target/Source Bank --</option>
+                            <option value="Default Template">Default Template</option>
+                            <option value="PDCC Bank">PDCC Bank</option>
+                            <option value="Lala Bank">Lala Bank</option>
+                            <option value="Sharad Bank">Sharad Bank</option>
+                            <option value="Rajgurunagar Bank">Rajgurunagar Bank</option>
+                            <option value="Maharashtra Bank">Maharashtra Bank</option>
+                            <option value="IDBI Bank">IDBI Bank</option>
+                            <option value="HDFC Bank">HDFC Bank</option>
+                            <option value="State Bank of India">State Bank of India</option>
+                            <option value="Baroda Bank">Baroda Bank</option>
+                            <option value="RBL Bank">RBL Bank</option>
+                            <option value="IDFC First Bank">IDFC First Bank</option>
+                            <option value="ICICI Bank">ICICI Bank</option>
+                            <option value="Yes Bank (Saving)">Yes Bank (Saving)</option>
+                            <option value="Yes Bank (Current)">Yes Bank (Current)</option>
+                        </select>
+                        <div style="display: flex; gap: 8px;">
+                            <button onclick="copyLayoutFromBank()" class="btn secondary small"
+                                style="flex: 1; padding: 8px; font-size: 0.75rem; background: #6c757d; color: white;">📥
+                                Copy FROM Selected</button>
+                            <button onclick="copyLayoutToBank()" class="btn primary small"
+                                style="flex: 1; padding: 8px; font-size: 0.75rem; background: #007bff;">📤 Copy TO
+                                Selected</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group"
+                    style="margin-top: 1.5rem; padding: 1rem; border: 2px solid #28a745; border-radius: 8px; background: #f6fff8;">
+                    <label style="font-weight: bold; color: #1e7e34; margin-bottom: 0.5rem; display: block;">📤
+                        Propagate This Layout</label>
+                    <button onclick="propagateLayoutToAll()" class="save-btn"
+                        style="width: 100%; padding: 10px; font-size: 0.9rem; background: #28a745;">🚀 Apply This Layout
+                        to ALL Banks</button>
+                    <p style="font-size: 0.75rem; color: #666; margin-top: 8px; text-align: center;">Copies current
+                        positions, date spacing, and cheque size to all other banks.</p>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <button onclick="resetCurrentBankLayout()" class="reset-btn"
+                        style="width: 100%; padding: 10px; font-size: 0.9rem; background: #6c757d;">🔄 Reset Current
+                        Bank Layout to Default</button>
+                </div>
+            </div>
+
+            <!-- Backup / Restore Tab -->
+            <div id="backupTab" class="tab-content">
+                <div class="card" style="padding: 1rem; border: 1px dashed #ccc; background: #fff;">
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: #d63384;">⚠️ Data is saved on THIS
+                        COMPUTER only!</h3>
+                    <p style="font-size: 0.85rem; color: #555; margin-bottom: 1.5rem; line-height: 1.4;">
+                        Your settings (Layouts, Date Spacing) and Entry History are stored in this browser.
+                        <strong>If you switch computers, you MUST Export here and Import on the new PC.</strong>
+                    </p>
+
+                    <h3 style="font-size: 1rem; margin-bottom: 1rem;">1. Export Data (From Old PC)</h3>
+                    <p style="font-size: 0.8rem; color: #666; margin-bottom: 1rem;">Download a file containing all your
+                        banks, layouts, and history.</p>
+                    <button onclick="exportFullBackup()" class="btn secondary"
+                        style="width: 100%; border: 1px solid #007bff; color: #007bff;">📤 1. Download Backup
+                        File</button>
+
+                    <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #eee;">
+
+                    <h3 style="font-size: 1rem; margin-bottom: 1rem;">2. Import Data (On New PC)</h3>
+                    <p style="font-size: 0.8rem; color: #666; margin-bottom: 1rem;">Select the downloaded file to
+                        restore everything.</p>
+                    <input type="file" id="importFileInput" accept=".json"
+                        style="margin-bottom: 0.5rem; width: 100%; font-size: 0.8rem;">
+                    <button onclick="importFullBackup()" class="btn primary" style="width: 100%;">📥 2. Restore
+                        Data</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-right">
+            <!-- Right Sidebar Tabs -->
+            <div class="right-tabs-header no-print">
+                <button class="right-tab-btn active" data-target="previewTab">🎨 Cheque Preview</button>
+                <button class="right-tab-btn" data-target="reportTab">📊 Saved Reports</button>
+            </div>
+
+            <div id="previewTab" class="right-tab-pane active">
+                <!-- Cheque Preview / Print Area -->
+                <div class="preview-scroll-container no-print">
+                    <div class="cheque-container">
+                        <!-- These elements will be positioned absolutely on the 'paper' -->
+                        <div id="dateOutput" class="cheque-field date-field"></div>
+                        <div id="payeeOutput" class="cheque-field payee-field"></div>
+                        <div id="amountWordsOutput" class="cheque-field amount-words-field"></div>
+                        <div id="amountNumberOutput" class="cheque-field amount-number-field"></div>
+                        <div id="chequeNoOutput" class="cheque-field cheque-no-field no-print"></div>
+                    </div>
+                </div>
+                <div class="preview-hint no-print" style="margin-top: 1rem; color: #666; font-size: 0.85rem;">
+                    <p>💡 Tip: You can drag fields or use arrow keys in Design Mode to reposition elements.</p>
+                </div>
+            </div>
+
+            <div id="reportTab" class="right-tab-pane">
+                <!-- Saved Records Table (No Print) -->
+                <div class="saved-records">
+                    <div class="records-header"
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px;">
+                        <h2 style="margin-bottom: 0;">Entry History</h2>
+                        <div class="report-actions" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button onclick="exportReportCSV()" class="btn secondary small">📥 CSV All</button>
+                            <button onclick="printFullReport()" class="btn secondary small">🖨️ Print Full</button>
+                            <button onclick="printSummaryOnly()" class="btn secondary small">📊 Print Summary</button>
+                        </div>
+                    </div>
+
+                    <!-- Top Summary Stats -->
+                    <div id="reportSummaryStats"
+                        style="margin-bottom: 1.5rem; display: flex; gap: 30px; background: #f0f7ff; padding: 15px 25px; border-radius: 8px; border: 1.5px solid #007bff; justify-content: start; align-items: center;">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- NEW Filter Bar with "Tab" spacing -->
+                    <div class="filter-bar no-print"
+                        style="margin-bottom: 1.5rem; display: flex; gap: 0; background: #fff; padding: 0.5rem; border-radius: 8px; border: 1px solid #eee; overflow: hidden;">
+                        <div style="flex: 1.5; padding: 10px; border-right: 2px solid #f0f0f0;">
+                            <label
+                                style="display: block; font-size: 0.8rem; font-weight: 700; color: #666; margin-bottom: 4px;">🔍
+                                Search Payee</label>
+                            <input type="text" id="reportSearch" placeholder="Search by name..."
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="flex: 1; padding: 10px; border-right: 2px solid #f0f0f0; background: #fafafa;">
+                            <label
+                                style="display: block; font-size: 0.8rem; font-weight: 700; color: #007bff; margin-bottom: 4px;">📅
+                                From Date</label>
+                            <input type="date" id="reportFromDate"
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="flex: 1; padding: 10px; border-right: 2px solid #f0f0f0; background: #fafafa;">
+                            <label
+                                style="display: block; font-size: 0.8rem; font-weight: 700; color: #007bff; margin-bottom: 4px;">📅
+                                To Date</label>
+                            <input type="date" id="reportToDate"
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="flex: 1; padding: 10px;">
+                            <label
+                                style="display: block; font-size: 0.8rem; font-weight: 700; color: #555; margin-bottom: 4px;">🏦
+                                Bank Filter</label>
+                            <select id="reportBankFilter"
+                                style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                <option value="All">All Banks</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="bankWiseSummaryContainer" class="card"
+                        style="margin-bottom: 2rem; padding: 1rem; border: 1px solid #eee; background: #fafafa; border-radius: 8px;">
+                        <h3 style="margin-bottom: 1rem; color: #007bff; font-size: 1rem;">Bank-wise Summary</h3>
+                        <table id="bankWiseTable" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                            <thead>
+                                <tr style="background: #eee;">
+                                    <th style="padding: 8px; text-align: left; border-bottom: 2px solid #ddd;">Bank Name
+                                    </th>
+                                    <th style="padding: 8px; text-align: left; border-bottom: 2px solid #ddd;">Count
+                                    </th>
+                                    <th style="padding: 8px; text-align: left; border-bottom: 2px solid #ddd;">Total
+                                        Amount
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="bankWiseBody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                            <tfoot id="bankWiseFoot">
+                                <!-- Loaded via JS -->
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <table id="recordsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Bank</th>
+                                <th>Cheque No</th>
+                                <th>Payee</th>
+                                <th>Amount</th>
+                                <th class="no-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <!-- Loaded via JS -->
+                        </tbody>
+                        <tfoot id="historyFoot">
+                            <!-- Loaded via JS -->
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

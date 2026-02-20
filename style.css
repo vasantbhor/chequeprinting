@@ -1,0 +1,708 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    --success-gradient: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+    --danger-gradient: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);
+    --accent-gradient: linear-gradient(135deg, #6610f2 0%, #4b0bb1 100%);
+    --bg-gradient: linear-gradient(120deg, #f4f4f9 0%, #e9ecef 100%);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --glass-bg: rgba(255, 255, 255, 0.9);
+}
+
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    color: #333;
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: var(--primary-gradient);
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    margin-bottom: 2rem;
+    border-radius: 0 0 24px 24px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: white;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+main {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 0 20px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Tabs for Right Sidebar */
+.right-tabs-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.right-tab-btn {
+    padding: 10px 20px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.right-tab-btn.active {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.right-tab-pane {
+    display: none;
+}
+
+.right-tab-pane.active {
+    display: block;
+}
+
+/* Control Panel (Form) */
+.control-panel {
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    border-top: 5px solid #007bff;
+    backdrop-filter: blur(10px);
+}
+
+/* Responsive: Stack vertically on smaller screens */
+@media (max-width: 1100px) {
+    body {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .control-panel {
+        max-width: 500px;
+        margin-bottom: 2rem;
+    }
+
+    .main-right {
+        width: 100%;
+    }
+}
+
+.main-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex-grow: 1;
+}
+
+.control-panel h1 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    color: white;
+    background: var(--primary-gradient);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: var(--shadow-sm);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #edf2f7;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background-color: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+    outline: none;
+}
+
+.input-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.input-with-icon input[type="text"] {
+    flex-grow: 1;
+}
+
+#calendarBtn {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    transition: background 0.2s;
+}
+
+#calendarBtn:hover {
+    background: #f0f0f0;
+}
+
+#hiddenDatePicker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.readonly-field {
+    background: #f9f9f9;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    color: #666;
+    font-style: italic;
+    min-height: 42px;
+    /* Match input height */
+}
+
+.print-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-md);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.print-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(0, 123, 255, 0.3);
+    filter: brightness(1.1);
+}
+
+.print-btn:active {
+    transform: translateY(0);
+}
+
+/* Control Panel Tabs */
+.tabs-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    padding: 6px;
+    background: #f1f5f9;
+    border-radius: 14px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 700;
+    color: #64748b;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tab-btn.active {
+    background: white;
+    color: #007bff;
+    box-shadow: var(--shadow-md);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.action-buttons-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.save-btn,
+.reset-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-sm);
+}
+
+.save-btn {
+    background: var(--success-gradient);
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    filter: brightness(1.1);
+}
+
+.reset-btn {
+    background: var(--danger-gradient);
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+    filter: brightness(1.1);
+}
+
+.save-btn:active,
+.reset-btn:active {
+    transform: translateY(0);
+}
+
+/* Saved Records Table */
+.saved-records {
+    width: 100%;
+    max-width: 930px;
+    margin-top: 3rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid #edf2f7;
+}
+
+.saved-records table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #edf2f7;
+}
+
+.saved-records th,
+.saved-records td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.saved-records th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.saved-records tr:last-child td {
+    border-bottom: none;
+}
+
+.saved-records tr:nth-child(even) {
+    background-color: #fcfcfd;
+}
+
+.saved-records tr:hover {
+    background-color: #f1f5f9;
+}
+
+.edit-btn {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+.delete-btn {
+    background: var(--danger-gradient);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+/* Cheque Styles (Screen & Print) */
+.preview-scroll-container {
+    width: 100%;
+    overflow: auto;
+    background: #eef2f7;
+    padding: 60px 100px;
+    border-radius: 12px;
+    border: 1px solid #d1d9e6;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+    min-height: 500px;
+}
+
+.cheque-container {
+    width: 8.3in;
+    height: 3.75in;
+    background: white;
+    border: 1px solid #ccc;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    margin-left: 50px;
+    /* Shifted right for better balance and overflow visibility */
+    flex-shrink: 0;
+    overflow: visible;
+    /* Crucial: allow elements to pop out the right side for design adjustments */
+}
+
+.cheque-field {
+    position: absolute;
+    font-family: 'Kokila', serif;
+    font-size: 22px;
+    color: #000;
+    user-select: none;
+    padding: 2px;
+    /* Touch target */
+    border: 1px dashed transparent;
+    /* Hidden border by default */
+    transition: border-color 0.2s;
+}
+
+/* When Design Mode is Active */
+body.design-mode .cheque-field {
+    cursor: move;
+    border-color: #ccc;
+    /* Visible dashed border in design mode */
+}
+
+body.design-mode .cheque-field:hover {
+    border-color: #007bff;
+}
+
+body.design-mode .cheque-field.selected {
+    border-color: #007bff;
+    background-color: rgba(0, 123, 255, 0.1);
+    z-index: 10;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-switch .slider {
+    width: 40px;
+    height: 20px;
+    background-color: #ccc;
+    border-radius: 20px;
+    position: relative;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.toggle-switch .slider:before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    top: 2px;
+    left: 2px;
+    transition: 0.3s;
+}
+
+.toggle-switch input:checked+.slider {
+    background-color: #007bff;
+}
+
+.toggle-switch input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+.label-text {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Positioning - Approximate defaults, adjustable */
+.date-field {
+    top: 0.5in;
+    right: 0.3in;
+    font-weight: bold;
+    width: 3.5in;
+    text-align: right;
+    white-space: nowrap;
+    overflow: visible;
+    /* letter-spacing handled by JS spans now for precise control */
+}
+
+.payee-field {
+    top: 1.2in;
+    left: 1in;
+    width: 6in;
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+.amount-words-field {
+    top: 1.6in;
+    left: 1.2in;
+    width: 5.5in;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.amount-number-field {
+    top: 1.8in;
+    right: 0.3in;
+    padding: 5px 10px;
+    font-weight: bold;
+    width: 2.5in;
+    text-align: right;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.ac-payee-cross {
+    top: 0.5in;
+    left: 0.5in;
+    transform: rotate(-15deg);
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    padding: 2px 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.cheque-no-field {
+    bottom: 0.3in;
+    left: 4in;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Print Specific Styles */
+@media print {
+    @page {
+        size: 9.5in 4.125in;
+        /* Envelope #10 (4.125 x 9.5) in Landscape */
+        margin: 0;
+    }
+
+    body,
+    main {
+        margin: 0;
+        padding: 0;
+        background: none;
+        display: block;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    header,
+    .no-print,
+    .right-tabs-header,
+    .records-header,
+    .action-buttons-row,
+    .control-panel,
+    .preview-hint,
+    .filter-bar,
+    .tabs-header {
+        display: none !important;
+    }
+
+    /* DEFAULT/CHEQUE PRINT MODE */
+    body.print-cheque .saved-records,
+    body.print-cheque #bankWiseSummaryContainer {
+        display: none !important;
+    }
+
+    /* Force show the preview container and cheque when printing the cheque specifically */
+    body.print-cheque .preview-scroll-container {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        min-height: 0 !important;
+        /* OVERRIDE THE 500px MIN-HEIGHT */
+        height: auto !important;
+    }
+
+    body.print-cheque .cheque-container {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        position: absolute !important;
+        /* Changed from fixed to absolute to avoid repetition or weirdness */
+        top: 0 !important;
+        left: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* FULL REPORT PRINT MODE */
+    body.print-full-report .cheque-container {
+        display: none !important;
+    }
+
+    body.print-full-report .main-right,
+    body.print-full-report #reportTab,
+    body.print-full-report .saved-records {
+        display: block !important;
+        width: 100% !important;
+        padding: 20px !important;
+    }
+
+    body.print-full-report table {
+        width: 100% !important;
+        border: 1px solid #333 !important;
+        font-size: 10pt !important;
+        border-collapse: collapse !important;
+    }
+
+    body.print-full-report th,
+    body.print-full-report td {
+        border: 1px solid #333 !important;
+        padding: 8px !important;
+    }
+
+    body.print-full-report .saved-records td:last-child,
+    body.print-full-report .saved-records th:last-child {
+        display: none !important;
+        /* Hide Actions col */
+    }
+
+    /* Coordinate Tabs Styling */
+    .coord-tab.active {
+        color: #00d4ff !important;
+        border-bottom: 2px solid #00d4ff !important;
+        background: rgba(0, 212, 255, 0.05) !important;
+    }
+
+    .coord-tab:hover:not(.active) {
+        background: #333;
+        color: #fff;
+    }
+
+    body.print-summary-only #bankWiseSummaryContainer {
+        display: block !important;
+        width: 100% !important;
+        padding: 20px !important;
+    }
+
+    body.print-summary-only table {
+        width: 100% !important;
+        border: 1px solid #333 !important;
+    }
+}
